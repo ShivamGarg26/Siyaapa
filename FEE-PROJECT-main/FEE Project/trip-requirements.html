@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Requirements - ExploreEase</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left-aligned Logo -->
+            <div class="nav-logo-left">
+                <a href="index.html" class="left-logo-link">
+                    <div class="left-logo-content">
+                        <span class="logo-icon-travel">✈️</span>
+                        <span class="logo-text-gradient">ExploreEase</span>
+                        <span class="logo-icon-compass">🧭</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Menu with substantial spacing -->
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="destinations.html" class="nav-link">Destinations</a>
+                <a href="budget-planner.html" class="nav-link">Budget Planner</a>
+                <a href="trip-requirements.html" class="nav-link active">Checklist</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link login-btn">Login</a>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-icon" onclick="toggleSettings()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.14 12.94C19.18 12.64 19.2 12.33 19.2 12C19.2 11.67 19.18 11.36 19.14 11.06L21.69 9.06C21.89 8.90 21.97 8.64 21.84 8.43L19.54 4.57C19.40 4.33 19.12 4.25 18.88 4.34L16.04 5.64C15.48 5.20 14.87 4.84 14.19 4.60L13.8 1.60C13.75 1.33 13.52 1.13 13.25 1.13H10.75C10.48 1.13 10.25 1.33 10.20 1.60L9.81 4.60C9.13 4.84 8.52 5.21 7.96 5.64L5.12 4.34C4.88 4.24 4.59 4.33 4.45 4.57L2.15 8.43C2.02 8.64 2.11 8.90 2.31 9.06L4.86 11.06C4.82 11.36 4.8 11.67 4.8 12C4.8 12.33 4.82 12.64 4.86 12.94L2.31 14.94C2.11 15.10 2.02 15.36 2.15 15.57L4.45 19.43C4.59 19.67 4.87 19.75 5.12 19.66L7.96 18.36C8.52 18.80 9.13 19.16 9.81 19.40L10.20 22.40C10.25 22.67 10.48 22.87 10.75 22.87H13.25C13.52 22.87 13.75 22.67 13.80 22.40L14.19 19.40C14.87 19.16 15.48 18.79 16.04 18.36L18.88 19.66C19.12 19.76 19.40 19.67 19.54 19.43L21.84 15.57C21.97 15.36 21.88 15.10 21.69 14.94L19.14 12.94ZM12 15.6C10.32 15.6 8.96 14.24 8.96 12.56C8.96 10.88 10.32 9.52 12 9.52C13.68 9.52 15.04 10.88 15.04 12.56C15.04 14.24 13.68 15.6 12 15.6Z" fill="#2c3e50"/>
+                    </svg>
+                </div>
+                <div class="settings-dropdown" id="settingsDropdown">
+                    <div class="settings-header">
+                        <div class="user-avatar-small">
+                            <span id="navUserInitial">U</span>
+                        </div>
+                        <div class="user-info-small">
+                            <span id="navUserName">User Name</span>
+                            <span id="navUserEmail">user@email.com</span>
+                        </div>
+                    </div>
+                    <div class="settings-menu">
+                        <a href="#" onclick="showProfileModal()" class="settings-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#666"/>
+                            </svg> Profile
+                        </a>
+                        <a href="#" onclick="showHistoryModal()" class="settings-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 3C8.03 3 4 7.03 4 12H1L4.89 15.89L4.96 16.03L9 12H6C6 8.13 9.13 5 13 5S20 8.13 20 12 16.87 19 13 19C11.07 19 9.32 18.21 8.06 16.94L6.64 18.36C8.27 19.99 10.51 21 13 21C17.97 21 22 16.97 22 12S17.97 3 13 3Z" fill="#666"/>
+                            </svg> Trip History
+                        </a>
+                        <div class="settings-divider"></div>
+                        <a href="#" onclick="logout()" class="settings-item logout-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.59L17 17L22 12L17 7ZM4 5H12V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H12V19H4V5Z" fill="#e74c3c"/>
+                            </svg> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checklist Section -->
+    <section class="requirements-section">
+        <div class="container">
+            <h2>Trip Checklist</h2>
+            <p class="requirements-subtitle">Prepare for your Indian adventure with our comprehensive checklist</p>
+
+            <div class="requirements-container">
+                <div class="checklist-panel">
+                    <div class="add-item-section">
+                        <h3>Add Custom Items</h3>
+                        <div class="add-item-form">
+                            <input type="text" id="newItemInput" placeholder="Enter requirement (e.g., Camera equipment)" maxlength="50">
+                            <button onclick="addCustomItem()">Add Item</button>
+                        </div>
+                    </div>
+
+                    <div class="preset-categories">
+                        <div class="category">
+                            <button class="category-btn" onclick="toggleCategory('documents')">📄 Documents</button>
+                            <div class="category-items" id="documents">
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Passport</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Visa / Travel Permit</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Travel Insurance Papers</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Flight / Train Tickets</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Hotel Reservations</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Vaccination Certificates</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="category">
+                            <button class="category-btn" onclick="toggleCategory('clothing')">👕 Clothing & Footwear</button>
+                            <div class="category-items" id="clothing">
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Comfortable Shoes</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Formal Clothes</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Light Cotton Clothes</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Rain Jacket / Poncho</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Socks & Underwear</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Sweater / Jacket (for hill stations)</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="category">
+                            <button class="category-btn" onclick="toggleCategory('health')">⚕️ Health & Toiletries</button>
+                            <div class="category-items" id="health">
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Prescription Medications</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>First Aid Kit</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Sunscreen & Sunglasses</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Toothbrush & Toothpaste</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Deodorant & Personal Care</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Pain Reliever / Antacid</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="category">
+                            <button class="category-btn" onclick="toggleCategory('electronics')">📱 Electronics</button>
+                            <div class="category-items" id="electronics">
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Mobile Phone & Charger</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Power Bank</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Camera</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Headphones</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Laptop / Tablet</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Universal Adapter</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="category">
+                            <button class="category-btn" onclick="toggleCategory('travel')">✈️ Travel Essentials</button>
+                            <div class="category-items" id="travel">
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Travel Backpack / Luggage</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Day Backpack</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Wallet & Money</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Credit/Debit Cards</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Travel Pillow</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" onchange="updateProgress()">
+                                    <span>Luggage Lock</span>
+                                    <button class="delete-btn" onclick="deleteItem(this)">×</button>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-panel">
+                    <h3>Your Progress</h3>
+                    <div class="progress-card">
+                        <div class="progress-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="progress-circle-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="progress-circle-fill" cx="50" cy="50" r="45" id="progressFill"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <span class="progress-percent" id="progressPercent">0%</span>
+                                <span class="progress-label">Complete</span>
+                            </div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="stat">
+                                <span class="stat-label">Total Items:</span>
+                                <span class="stat-value" id="totalItems">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Completed:</span>
+                                <span class="stat-value" id="completedItems">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Remaining:</span>
+                                <span class="stat-value" id="remainingItems">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="resetChecklist()">Reset Checklist</button>
+                        <button class="btn-secondary" onclick="downloadChecklist()">Download Checklist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ExploreEase</h3>
+                    <p>Your trusted guide to exploring the incredible diversity and beauty of India.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="budget-planner.html">Budget Planner</a></li>
+                        <li><a href="trip-requirements.html">Checklist</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">Facebook</a>
+                        <a href="#" class="social-icon">Twitter</a>
+                        <a href="#" class="social-icon">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ExploreEase. All rights reserved. Made with ❤️ for Incredible India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
